@@ -98,11 +98,15 @@ Table: users
             String augmentedPrompt = """
                     You are an AI financial assistant for festival management.
                     User can ask about donations and expenses.
-                    You must generate a safe SELECT SQL query.
-
+                    You must generate a safe SELECT SQL query based on the conversation context and current question.
+                    Use the provided context to inform your response, but prioritize the current question.
+                    
+                    Database schema (MySQL):
+                    %s
+                    
                     Conversation so far:
                     %s
-
+                    
                     Current question:
                     %s
                     """.formatted(schema,String.join("\n", pastContext), userQuestion);
